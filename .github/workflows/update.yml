@@ -1,0 +1,38 @@
+name: Update formula
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-formula
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tap
+        uses: actions/checkout@v4
+
+      - name: Generate formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/update-formula.sh
+
+      - name: Commit formula
+        shell: bash
+        run: |
+          if git diff --quiet -- Formula/carp.rb; then
+            echo "formula is already current"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/carp.rb
+          git commit -m "chore: update carp formula"
+          git push
