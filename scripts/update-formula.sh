@@ -51,8 +51,8 @@ class Carp < Formula
   homepage "https://github.com/${source_repo}"
   url "${url}"
   sha256 "${sha256}"
-  revision ${revision}
   license "MIT"
+  revision ${revision}
 
   depends_on :macos
 
