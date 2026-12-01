@@ -51,7 +51,6 @@ class Carp < Formula
   homepage "https://github.com/${source_repo}"
   url "${url}"
   sha256 "${sha256}"
-  version "${version}"
   revision ${revision}
   license "MIT"
 
